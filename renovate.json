@@ -17,6 +17,7 @@
   ],
   "vulnerabilityAlerts": {
     "enabled": true,
-    "prConcurrentLimit": 1
+    "prConcurrentLimit": 1,
+    "branchConcurrentLimit": 10
   }
 }

@@ -5,10 +5,10 @@ Minimal reproduction for a Renovate bug.
 The repository has three dependencies with known advisories (lodash 4.17.20, minimist 1.2.5 and node-fetch 2.6.0) and caps vulnerability PRs at one:
 
 ```json
-"vulnerabilityAlerts": { "enabled": true, "prConcurrentLimit": 1 }
+"vulnerabilityAlerts": { "enabled": true, "prConcurrentLimit": 1, "branchConcurrentLimit": 10 }
 ```
 
-Ordinary updates are disabled, so only the vulnerability fixes are in play.
+The branch limit is higher than the PR limit, so Renovate creates all three branches but holds back two of the PRs. With the default branch limit, the extra branches are never created and are correctly reported as `branch-limit-reached`. Ordinary updates are disabled, so only the vulnerability fixes are in play.
 
 ## Expected
 
